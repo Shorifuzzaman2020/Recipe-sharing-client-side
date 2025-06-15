@@ -6,11 +6,25 @@ import {
   createBrowserRouter,
   RouterProvider,
 } from "react-router";
+import MainLayout from './layouts/MainLayout.jsx';
+import Home from './components/Home.jsx';
+import AddRecipe from './components/AddRecipe.jsx';
 
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <div>Hello World</div>,
+    Component: MainLayout,
+    children:[
+      {
+        index: true,
+        Component: Home
+      },
+      {
+        path: 'addRecipe',
+        Component: AddRecipe
+      },
+
+    ]
   },
 ]);
 

@@ -7,6 +7,8 @@ import { Navigation, Pagination, Keyboard } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
+import Typewriter from 'typewriter-effect';
+
 
 const Home = () => {
     const topRecipes = useLoaderData();
@@ -118,7 +120,15 @@ const Home = () => {
 
 
             <div className="top-recipes mt-8 mb-6 w-11/12 mx-auto">
-                <h2 className='text-3xl text-center font-bold mb-6'>Top Recipes</h2>
+                <h2 className='text-3xl text-center font-bold mb-6'>
+                    <Typewriter
+                        options={{
+                            strings: ['Top Recipes are here'],
+                            autoStart: true,
+                            loop: true,
+                        }}
+                    />
+                </h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     {filteredRecipes.map(recipe => (
                         <RecipeCard key={recipe._id} recipe={recipe} />
@@ -150,6 +160,9 @@ const Home = () => {
                         </div>
                     ))}
                 </div>
+            </div>
+            <div>
+                <h1> Please Register and post your own recipes here!</h1>
             </div>
 
         </div>

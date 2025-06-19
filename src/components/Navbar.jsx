@@ -76,7 +76,7 @@ const Navbar = () => {
       <div className="hidden lg:flex items-center space-x-4">
         {user ? (
           <div className="flex items-center space-x-2">
-            <img src={user.photoURL || 'https://www.gravatar.com/avatar/'} alt={user.displayName} className="w-10 h-10 rounded-full" />
+            <img src={user.photoURL || 'https://www.gravatar.com/avatar/'} alt={user.displayName} className="w-10 h-10 rounded-full" title={user.displayName}/>
             <button
               onClick={handleLogout}  
               className="bg-red-500 text-white p-2 rounded hover:bg-red-700"

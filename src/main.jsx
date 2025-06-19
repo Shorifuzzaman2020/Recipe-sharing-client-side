@@ -6,8 +6,7 @@ import './index.css';
 import {
   createBrowserRouter,
   RouterProvider,
-} from 'react-router-dom'; // Use the correct import for React Router
-
+} from 'react-router-dom'; 
 import MainLayout from './layouts/MainLayout.jsx';
 import AddRecipe from './components/AddRecipe.jsx';
 import Home from './components/Home.jsx';
@@ -19,28 +18,28 @@ import MyRecipes from './components/MyRecipes.jsx';
 import { UserProvider } from './UserContext.jsx';
 import AllRecipes from './components/AllRecipes.jsx';
 
-// Set up the router with the correct `element` prop
+
 const router = createBrowserRouter([
   {
     path: '/',
-    element: <MainLayout />,  // Use `element` instead of `Component`
+    element: <MainLayout />,  
     children: [
       {
         index: true,
-        loader: () => fetch('http://localhost:3000/recipes').then(res => res.json()), // Ensure proper response handling
-        element: <Home />,  // Use `element` instead of `Component`
+        loader: () => fetch('http://localhost:3000/recipes').then(res => res.json()), 
+        element: <Home />,  
       },
       {
         path: 'addRecipe',
-        element: <AddRecipe />,  // Use `element` instead of `Component`
+        element: <AddRecipe />,  
       },
       {
         path: '/recipe-details/:id',
-        element: <RecipeDetails />,  // Use `element` instead of `Component`
+        element: <RecipeDetails />,  
       },
       {
         path: 'recipeCard',
-        element: <RecipeCard />,  // Use `element` instead of `Component`
+        element: <RecipeCard />,  
       },
       {
         path: 'login',
@@ -62,7 +61,7 @@ const router = createBrowserRouter([
   },
 ]);
 
-// Render the app
+
 createRoot(document.getElementById('root')).render(
 
   <UserProvider>

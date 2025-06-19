@@ -1,6 +1,5 @@
 
 
-
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from './firebase.init';
@@ -12,29 +11,34 @@ export const UserProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const [isLoggedIn, setIsLoggedIn] = useState(() => {
     const stored = localStorage.getItem('isLoggedIn');
-    return stored === 'true';  // Ensure it's boolean for consistency
+    return stored === 'true'; 
   });
 
+  
   useEffect(() => {
-    // Update localStorage whenever isLoggedIn changes
     localStorage.setItem('isLoggedIn', isLoggedIn.toString());
   }, [isLoggedIn]);
 
+  
   useEffect(() => {
-    // Watch authentication state changes and update user state accordingly
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       if (currentUser) {
-        setUser(currentUser);
-        setIsLoggedIn(true);  // If a user is authenticated, mark as logged in
+        
+        setUser({
+          userId: currentUser.uid, 
+          userName: currentUser.displayName || 'Anonymous', 
+        });
+        setIsLoggedIn(true);
       } else {
+        
         setUser(null);
-        setIsLoggedIn(false);  // If no user is authenticated, mark as logged out
+        setIsLoggedIn(false);
       }
-      setLoading(false);  // Done loading the user state
+      setLoading(false); 
     });
 
-    return () => unsubscribe();  // Cleanup on component unmount
-  }, []); // Empty array so this runs once when the component is mounted
+    return () => unsubscribe(); 
+  }, [isLoggedIn]);
 
   return (
     <UserContext.Provider value={{ user, setUser, loading, isLoggedIn, setIsLoggedIn }}>
@@ -42,5 +46,6 @@ export const UserProvider = ({ children }) => {
     </UserContext.Provider>
   );
 };
+
 
 export const useUser = () => useContext(UserContext);

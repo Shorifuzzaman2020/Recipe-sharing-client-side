@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { UserProvider } from './UserContext'; // Import UserProvider
+import { UserProvider } from './UserContext';
 import Home from './components/Home';
 import AddRecipe from './components/AddRecipe';
 import RecipeDetails from './components/RecipeDetails';
@@ -17,7 +17,7 @@ import MainLayout from './layouts/MainLayout';
 
 function App() {
   return (
-    <UserProvider> {/* Make sure UserProvider wraps the entire app */}
+    <UserProvider> 
       <Router>
         <Routes>
           <Route path="/" element={<MainLayout />}>
@@ -28,7 +28,7 @@ function App() {
             <Route path="my-recipes" element={<ProtectedRoute><MyRecipes /></ProtectedRoute>} />
           </Route>
 
-          {/* Public Routes */}
+          
           <Route path="login" element={<Login />} />
           <Route path="register" element={<Register />} />
         </Routes>

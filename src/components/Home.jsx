@@ -13,10 +13,10 @@ const Home = () => {
   const topRecipes = useLoaderData();
   const { user } = useUser();  
   const navigate = useNavigate(); 
-  // Filter the topRecipes to include only recipes with likeCount > 10
+  
   const filteredRecipes = topRecipes.filter(recipe => recipe.likeCount > 10);
 
-  // Swiper settings for the slider
+  
   const sliderSettings = {
     spaceBetween: 50,
     slidesPerView: 1,
@@ -31,20 +31,20 @@ const Home = () => {
     modules: [Navigation, Pagination, Keyboard],
   };
 
-  // Handle "See All Recipes" click
+  
   const handleSeeAllClick = () => {
     if (user) {
-      // If user is logged in, allow fetching all recipes
-      navigate('/all-recipes');  // Navigate to the "All Recipes" page
+      
+      navigate('/all-recipes');  
     } else {
-      // If user is not logged in, redirect to the login page
+      
       navigate('/login');
     }
   };
 
   return (
     <div>
-      {/* Banner Section with Swiper Slider */}
+      
       <div className="banner w-11/12 mx-auto p-8 bg-blue-100 mt-3 rounded-lg">
         <Swiper {...sliderSettings}>
           <SwiperSlide>
@@ -59,21 +59,21 @@ const Home = () => {
             </div>
           </SwiperSlide>
 
-          {/* Other Swiper slides here */}
+          
         </Swiper>
       </div>
 
-      {/* Top Recipes Section */}
+      
       <div className="top-recipes mt-8 mb-6 w-11/12 mx-auto">
         <h2 className='text-3xl text-center font-bold mb-6'>Top Recipes</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Map over the filtered recipes */}
+         
           {filteredRecipes.map(recipe => (
             <RecipeCard key={recipe._id} recipe={recipe} />
           ))}
         </div>
         <div className='text-center mt-6'>
-          {/* Button for See All Recipes with conditional behavior */}
+          
           <button
             onClick={handleSeeAllClick}
             className="btn w-full bg-blue-500 text-white"

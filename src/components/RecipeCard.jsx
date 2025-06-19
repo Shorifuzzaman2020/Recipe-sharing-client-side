@@ -4,16 +4,16 @@ import { useNavigate } from 'react-router-dom';
 import { useUser } from '../UserContext'; 
 
 const RecipeCard = ({ recipe }) => {
-    const navigate = useNavigate();  // Initialize the navigate function
-    const { user } = useUser(); // Access user state from context
+    const navigate = useNavigate(); 
+    const { user } = useUser(); 
 
-    // Define the onClick handler for navigating to the recipe details page
+    
     const handleRecipeDetails = (id) => {
         if (user) {
-            // If the user is logged in, navigate to the recipe details page
+            
             navigate(`/recipe-details/${id}`);
         } else {
-            // If the user is not logged in, redirect to the login page
+            
             navigate('/login');
         }
     };
@@ -30,7 +30,7 @@ const RecipeCard = ({ recipe }) => {
                 <div className="card-actions justify-end">
                     <button
                         className="btn btn-primary"
-                        onClick={() => handleRecipeDetails(recipe._id)} // Handle the click event
+                        onClick={() => handleRecipeDetails(recipe._id)} 
                     >
                         See Details
                     </button>

@@ -8,29 +8,28 @@ import { auth } from '../firebase.init'; // Firebase auth instance
 
 const Navbar = () => {
   const { user, setUser } = useUser(); // Access user state from context
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false); // Mobile menu state
-  const navigate = useNavigate(); // For navigation
-
-  // Handle logout functionality
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false); 
+  const navigate = useNavigate(); 
+  
   const handleLogout = async () => {
     try {
-      await auth.signOut(); // Sign out from Firebase
-      setUser(null); // Update user state in context
-      navigate('/login'); // Redirect to login page
+      await auth.signOut(); 
+      setUser(null); 
+      navigate('/login'); 
     } catch (err) {
-      console.log('Error signing out: ', err.message); // Log any errors
+      console.log('Error signing out: ', err.message); 
     }
   };
 
-  // Toggle mobile menu
+  
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
   };
 
-  // Check if the current path is active
+  
   const isActive = (path) => window.location.pathname === path;
 
-  // Redirect to login page if user is not logged in
+  
   const handleRedirect = (path) => {
     if (!user) {
       navigate('/login');
@@ -45,14 +44,14 @@ const Navbar = () => {
         <Link to="/">Recipe Book</Link>
       </div>
 
-      {/* Mobile Menu Toggle */}
+      
       <div className="lg:hidden flex items-center">
         <button onClick={toggleMobileMenu} className="text-white">
           {isMobileMenuOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
         </button>
       </div>
 
-      {/* Desktop Menu */}
+      
       <div className="hidden lg:flex space-x-4">
         <Link to="/" className={`${isActive('/') ? 'text-yellow-300 font-semibold' : 'hover:underline'}`}>Home</Link>
         <button>
@@ -73,13 +72,13 @@ const Navbar = () => {
         ) : null}
       </div>
 
-      {/* Desktop Auth */}
+      
       <div className="hidden lg:flex items-center space-x-4">
         {user ? (
           <div className="flex items-center space-x-2">
             <img src={user.photoURL || 'https://www.gravatar.com/avatar/'} alt={user.displayName} className="w-10 h-10 rounded-full" />
             <button
-              onClick={handleLogout}  // Logout functionality here
+              onClick={handleLogout}  
               className="bg-red-500 text-white p-2 rounded hover:bg-red-700"
             >
               Logout

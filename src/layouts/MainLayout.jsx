@@ -1,15 +1,15 @@
 
 
 import React, { useEffect } from 'react';
-import { Outlet } from 'react-router-dom'; // Correct import for Outlet
+import { Outlet } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import { useUser } from '../UserContext'; // Correct usage of useUser
+import { useUser } from '../UserContext'; 
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from '../firebase.init';
 
 const MainLayout = () => {
-  const { setUser } = useUser(); // Now you can access setUser properly
+  const { setUser } = useUser(); 
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
@@ -27,7 +27,7 @@ const MainLayout = () => {
   return (
     <div>
       <Navbar />
-      <Outlet /> {/* Outlet will render child components like Home, RecipeDetails, etc. */}
+      <Outlet /> 
       <Footer />
     </div>
   );

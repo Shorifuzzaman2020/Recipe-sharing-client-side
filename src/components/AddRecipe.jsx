@@ -1,9 +1,20 @@
 
 
-import React from 'react';
-import Swal from 'sweetalert2';
+import React, { useState } from "react";
+import Swal from "sweetalert2";
+import { useNavigate } from "react-router-dom";
+import { useUser } from "../UserContext"; 
 
-const AddRecipe = ({ currentUser }) => {
+const AddRecipe = () => {
+  const { user } = useUser(); 
+  const navigate = useNavigate(); 
+
+  
+  if (!user) {
+    navigate("/login");
+    return null; 
+  }
+
   const handleAddRecipe = (e) => {
     e.preventDefault();
     const form = e.target;
@@ -16,45 +27,45 @@ const AddRecipe = ({ currentUser }) => {
       instructions: formData.get('instructions'),
       cuisineType: formData.get('cuisineType'),
       preparationTime: parseInt(formData.get('preparationTime')),
-      likeCount: 0, // Initialize like count to 0
+      likeCount: 0, 
       categories: formData.getAll('categories'),
-      userId: currentUser?.uid || 'guest', // Default to 'guest' if currentUser is undefined
-      userName: currentUser?.displayName || 'Anonymous', // Default to 'Anonymous' if currentUser is undefined
+      userId: user?.userId, 
+      userName: user?.userName, 
       createdAt: new Date().toISOString(),
     };
 
-    // Debugging: Log the newRecipe object before sending it to the backend
-    console.log('Submitting new recipe:', newRecipe);
+    console.log("Submitting new recipe:", newRecipe);
 
-    // Send to backend
-    fetch('http://localhost:3000/recipes', { // Ensure the URL is correct
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+    // Send the recipe to the backend
+    fetch("http://localhost:3000/recipes", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(newRecipe),
     })
       .then((res) => {
         if (!res.ok) {
-          throw new Error('Network response was not ok');
+          throw new Error("Network response was not ok");
         }
         return res.json();
       })
       .then((data) => {
         if (data.insertedId) {
           Swal.fire({
-            title: 'Recipe added successfully!',
-            icon: 'success',
-            confirmButtonColor: '#22c55e',
+            title: "Recipe added successfully!",
+            icon: "success",
+            confirmButtonColor: "#22c55e",
           });
           form.reset();
+          navigate("/my-recipes");
         }
       })
       .catch((err) => {
         Swal.fire({
-          title: 'Error!',
-          text: err.message || 'Something went wrong.',
-          icon: 'error',
+          title: "Error!",
+          text: err.message || "Something went wrong.",
+          icon: "error",
         });
-        console.error('Fetch error:', err);
+        console.error("Fetch error:", err);
       });
   };
 
@@ -62,8 +73,7 @@ const AddRecipe = ({ currentUser }) => {
     <div className="max-w-4xl mx-auto px-4 py-8">
       <h2 className="text-3xl font-bold text-center mb-6">Add a New Recipe</h2>
       <form onSubmit={handleAddRecipe} className="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-        {/* Image */}
+        {/* Form Fields */}
         <div>
           <label className="block mb-1 font-medium">Image URL</label>
           <input
@@ -75,7 +85,6 @@ const AddRecipe = ({ currentUser }) => {
           />
         </div>
 
-        {/* Title */}
         <div>
           <label className="block mb-1 font-medium">Title</label>
           <input
@@ -87,7 +96,6 @@ const AddRecipe = ({ currentUser }) => {
           />
         </div>
 
-        {/* Ingredients */}
         <div className="md:col-span-2">
           <label className="block mb-1 font-medium">Ingredients</label>
           <textarea
@@ -99,7 +107,6 @@ const AddRecipe = ({ currentUser }) => {
           />
         </div>
 
-        {/* Instructions */}
         <div className="md:col-span-2">
           <label className="block mb-1 font-medium">Instructions</label>
           <textarea
@@ -111,7 +118,6 @@ const AddRecipe = ({ currentUser }) => {
           />
         </div>
 
-        {/* Cuisine Type */}
         <div>
           <label className="block mb-1 font-medium">Cuisine Type</label>
           <select name="cuisineType" className="w-full border px-3 py-2 rounded" required>
@@ -123,7 +129,6 @@ const AddRecipe = ({ currentUser }) => {
           </select>
         </div>
 
-        {/* Preparation Time */}
         <div>
           <label className="block mb-1 font-medium">Preparation Time (minutes)</label>
           <input
@@ -135,7 +140,6 @@ const AddRecipe = ({ currentUser }) => {
           />
         </div>
 
-        {/* Categories */}
         <div className="md:col-span-2">
           <label className="block mb-2 font-medium">Categories</label>
           <div className="flex flex-wrap gap-4">
@@ -153,7 +157,6 @@ const AddRecipe = ({ currentUser }) => {
           </div>
         </div>
 
-        {/* Submit */}
         <div className="md:col-span-2">
           <button
             type="submit"
@@ -168,7 +171,3 @@ const AddRecipe = ({ currentUser }) => {
 };
 
 export default AddRecipe;
-
-
-// src/components/AddRecipe.jsx
-

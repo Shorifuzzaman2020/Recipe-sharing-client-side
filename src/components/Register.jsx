@@ -1,14 +1,16 @@
 
 
-import React, { useState } from 'react';
-import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
-import { auth } from '../firebase.init';
-import { FaEye, FaEyeSlash } from 'react-icons/fa';
-import { useNavigate } from 'react-router-dom';
-import { useUser } from '../UserContext';
+import React, { useState } from "react";
+import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
+import { auth } from "../firebase.init";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
+import { useUser } from "../UserContext";  
+
 
 const Register = () => {
-  const { setIsLoggedIn } = useUser();
+
+  const { setIsLoggedIn } = useUser();  
   const [formData, setFormData] = useState({ name: "", email: "", photoURL: "", password: "" });
   const [error, setError] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
@@ -35,17 +37,17 @@ const Register = () => {
       await updateProfile(userCredential.user, { displayName: formData.name, photoURL: formData.photoURL });
 
       setSuccessMessage("Successfully registered! Please log in.");
-      setError("");
+      setError(""); 
       setFormData({ name: "", email: "", photoURL: "", password: "" });
 
       setIsLoggedIn(false);
 
       setTimeout(() => {
-        navigate("/login");
+        navigate("/login"); 
       }, 2000);
     } catch (err) {
       setError("Registration failed. Please try again.");
-      setSuccessMessage("");
+      setSuccessMessage(""); 
     }
   };
 
@@ -107,3 +109,5 @@ const Register = () => {
 };
 
 export default Register;
+
+// //WORKING CODE

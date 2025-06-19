@@ -1,4 +1,3 @@
-// src/components/AllRecipes.jsx
 
 import React, { useState, useEffect } from 'react';
 import RecipeCard from './RecipeCard';

@@ -14,6 +14,7 @@ import Footer from './components/Footer';
 import Navbar from './components/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
 import MainLayout from './layouts/MainLayout';
+import ErrorPage from './components/ErrorPage';
 
 function App() {
   return (
@@ -23,7 +24,7 @@ function App() {
           <Route path="/" element={<MainLayout />}>
             <Route index element={<Home />} />
             <Route path="all-recipes" element={<AllRecipes />} />
-            <Route path="recipe-details/:id" element={<RecipeDetails />} />
+            <Route path="recipe-details/:id" element={<ProtectedRoute><RecipeDetails /></ProtectedRoute>} />
             <Route path="add-recipe" element={<ProtectedRoute><AddRecipe /></ProtectedRoute>} />
             <Route path="my-recipes" element={<ProtectedRoute><MyRecipes /></ProtectedRoute>} />
           </Route>
@@ -31,6 +32,7 @@ function App() {
           
           <Route path="login" element={<Login />} />
           <Route path="register" element={<Register />} />
+          <Route path="*" element={<ErrorPage />} />
         </Routes>
       </Router>
     </UserProvider>

@@ -16,8 +16,8 @@ const Footer = () => {
           <div className="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-8 items-center">
             <Link to="/" className="hover:underline">Home</Link>
             <Link to="/all-recipes" className="hover:underline">All Recipes</Link>
-            <Link to="/about" className="hover:underline">About Us</Link>
-            <Link to="/contact" className="hover:underline">Contact</Link>
+            <Link to="" className="hover:underline">About Us</Link>
+            <Link to="" className="hover:underline">Contact</Link>
           </div>
 
           <div className="flex space-x-6">

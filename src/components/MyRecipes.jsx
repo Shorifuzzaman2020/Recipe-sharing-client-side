@@ -20,8 +20,8 @@ const MyRecipes = () => {
 
   return (
     <div className="w-11/12 mx-auto">
-      <p>My private recipes</p>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <p className='text-2xl font-bold text-center my-4'>Your Added Recipes are here!</p>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-4">
         {myRecipes.map((recipe) => (
           <RecipeCard key={recipe._id} recipe={recipe} />
         ))}

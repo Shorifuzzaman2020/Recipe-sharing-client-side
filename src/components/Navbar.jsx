@@ -1,13 +1,13 @@
 
 
 import React, { useState } from 'react';
-import { useUser } from '../UserContext'; // Import useUser to manage user state
+import { useUser } from '../UserContext'; 
 import { Link, useNavigate } from 'react-router-dom';
-import { FaBars, FaTimes } from 'react-icons/fa'; // Mobile menu icons
-import { auth } from '../firebase.init'; // Firebase auth instance
+import { FaBars, FaTimes } from 'react-icons/fa'; 
+import { auth } from '../firebase.init'; 
 
 const Navbar = () => {
-  const { user, setUser } = useUser(); // Access user state from context
+  const { user, setUser } = useUser(); 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false); 
   const navigate = useNavigate(); 
   

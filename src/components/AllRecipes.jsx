@@ -1,19 +1,32 @@
 
+
 import React, { useState, useEffect } from 'react';
 import RecipeCard from './RecipeCard';
 
 const AllRecipes = () => {
   const [recipes, setRecipes] = useState([]);
+  const [filteredRecipes, setFilteredRecipes] = useState([]);
   const [cuisineType, setCuisineType] = useState('');
 
   useEffect(() => {
     fetch(`http://localhost:3000/recipes`)
       .then((res) => res.json())
-      .then((data) => setRecipes(data));
-  }, [cuisineType]);
+      .then((data) => {
+        setRecipes(data);
+        setFilteredRecipes(data);
+      });
+  }, []);
+
+  useEffect(() => {
+    if (cuisineType === '') {
+      setFilteredRecipes(recipes);
+    } else {
+      setFilteredRecipes(recipes.filter((recipe) => recipe.cuisineType === cuisineType));
+    }
+  }, [cuisineType, recipes]);
 
   return (
-    <div>
+    <div className='w-11/12 mx-auto'>
       <select onChange={(e) => setCuisineType(e.target.value)}>
         <option value="">All</option>
         <option value="Italian">Italian</option>
@@ -21,8 +34,8 @@ const AllRecipes = () => {
         <option value="Indian">Indian</option>
         <option value="Chinese">Chinese</option>
       </select>
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        {recipes.map((recipe) => (
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {filteredRecipes.map((recipe) => (
           <RecipeCard key={recipe._id} recipe={recipe} />
         ))}
       </div>

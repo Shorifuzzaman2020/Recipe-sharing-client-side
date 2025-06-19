@@ -1,91 +1,160 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useLoaderData } from 'react-router-dom';
 import RecipeCard from './RecipeCard';
-import { Swiper, SwiperSlide } from 'swiper/react'; 
-import { Navigation, Pagination, Keyboard } from 'swiper/modules'; 
-import 'swiper/css'; 
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Navigation, Pagination, Keyboard } from 'swiper/modules';
+import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 
 const Home = () => {
-  const topRecipes = useLoaderData();
-  const filteredRecipes = topRecipes
-    .filter(recipe => recipe.likeCount > 10)
-    .sort((a, b) => b.likeCount - a.likeCount)
-    .slice(0, 6);
-  
-  const sliderSettings = {
-    spaceBetween: 50,
-    slidesPerView: 1,
-    speed: 500,
-    autoplay: {
-      delay: 3000, 
-      disableOnInteraction: false,
-    },
-    pagination: { clickable: true },
-    navigation: true,
-    keyboard: { enabled: true },
-    modules: [Navigation, Pagination, Keyboard], 
-  };
+    const topRecipes = useLoaderData();
+    const filteredRecipes = topRecipes
+        .filter(recipe => recipe.likeCount > 10)
+        .sort((a, b) => b.likeCount - a.likeCount)
+        .slice(0, 6);
 
-  return (
-    <div>
-      
-      <div className="banner w-11/12 mx-auto p-8 bg-blue-100 mt-3 rounded-lg">
-        <Swiper {...sliderSettings}>
-          <SwiperSlide>
-            <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-              <div>
-                <img className='rounded-lg' src="https://i.ibb.co/0pWRTWMd/best-1.jpg" alt="" />
-              </div>
-              <div className='py-28'>
-                <h1 className='text-3xl font-bold mb-5'>Best Dinner Recipes of All Time</h1>
-                <p>If you're looking for tried and true, beloved dinner recipes, you've come to the right place. Pulled from Simply Recipes' list of the most popular recipes of all time, these are dinners our readers have come back to again and again. Once you try them, I'm sure you will, too.</p>
-              </div>
+    const sliderSettings = {
+        spaceBetween: 50,
+        slidesPerView: 1,
+        speed: 500,
+        autoplay: {
+            delay: 3000,
+            disableOnInteraction: false,
+        },
+        pagination: { clickable: true },
+        navigation: true,
+        keyboard: { enabled: true },
+        modules: [Navigation, Pagination, Keyboard],
+    };
+    const articles = [
+        {
+            image: "https://i.ibb.co/rGgmLvNw/basic-subzee-600x503.png",
+            title: "Basic Sabzee (Curried Vegetables)",
+            description: "This recipe is the foundation for making a gravy-based sabzee with the vegetable of your choice. For best flavor, grind your own spices with an electric coffee grinder or mortar and pestle. You will find different vegetables are better complemented with different spice combinations. For example, cauliflower and potatoes beg for ginger and coriander. Potatoes and black mustard seed are also a fine couple. Fresh lemon juice and/or tamarind concentrate give a perfect tangy flavor to eggplant. Turmeric and whole spices need to cook in oil so that their healing essences may be released and readily absorbed. A few good vegetable combinations to try are: Cauliflower with Peppers, Potatoes and Peas, Mushrooms and Peas, or Eggplant and Potatoes. Contrasts in color, taste, and texture make the sabzee more pleasing to the senses. It’s also a good idea to limit the dish to one or two main vegetables so their flavor may be fully appreciated.",
+        },
+        {
+            image: "https://i.ibb.co/LDw4pB16/hotchicksing-Dyc95d-Ku-Gp4-unsplash-600x400.jpg",
+            title: "Mango Lassi",
+            description: "Mango Lassi is a delicious, cooling, and refreshing beverage that can help correct liver and menstrual disorders, as well as poor eyesight. The yogurt in this recipe helps balance the acidity of the mango to aid in digestion.Ingredients cups homemade yogurt medium ripe mangoes Tbsp maple syrup or honey ice cubes tsp rose water (optional) IntructionsPeel and slice mangoes.Put all ingredients in the blender and blend at high speed until smooth.",
+        },
+        {
+            image: "https://i.ibb.co/8DcBBbmY/kate-mishchankova-Jx-TRh-UQC5-Ew-unsplash-600x400.jpg",
+            title: "Golden Milk: Healing Tonic for Vitality and Flexibility",
+            description: "Anyone that’s attended a 3HO event can testify to the fact that Golden Milk is a fan favorite for Kundalini yogis. Known to relieve the joints after long times spent in meditation, the healing tonic is as delicious as it is beneficial. Golden Milk is easy to prepare, which makes it well fit for an at-home self-care staple. It’s a warm drink made of milk, turmeric, and often black pepper or honey. ¼ – 1 teaspoon turmeric cup water ounces whole milk or milk alternative tablespoons raw almond oil or other healthy oil Honey to taste 1 cardamom pod",
+        },
+        {
+            image: "https://i.ibb.co/S71vs58m/peter-schad-e-LSmo-VXKd-F8-unsplash-600x400.jpg",
+            title: "Solstice Potato Soup",
+            description: `In Kundalini Yoga, food is very important. The Winter and Summer Solstices are seen energetically as a New Year, and are the perfect time to cleanse. The Solstice Potato soup is slightly alkalizing to the body, keeping the body healthy and light, and the mind clear for sadhana. Ingredients
+            1 quart potatoes sliced 
+            1 quart celery sliced 
+            1 quart onions sliced 
+            1/8 cup raw minced garlic 
+            1/8 cup cooking oil 
+            2 tablespoons chilé powder 
+            1 tablespoon turmeric 
+            1 tablespoon cumin 
+            1 tablespoon coriander 
+            Pinch of cayenne Salt
+            Intructions
+            Layer the vegetables in a large pot with the potatoes on the bottom. Fill with water and add salt.
+            Bring to a boil and cook until vegetables are tender.
+            Meanwhile, sauté the chilé powder, turmeric, cumin, coriander, and cayenne in the cooking oil and then add to the soup.
+            Add garlic at the end before serving.`,
+        },
+    ];
+    const [expanded, setExpanded] = useState(Array(articles.length).fill(false));
+
+    const handleReadMore = (index) => {
+        const updatedExpanded = [...expanded];
+        updatedExpanded[index] = !updatedExpanded[index];
+        setExpanded(updatedExpanded);
+    };
+
+    return (
+        <div>
+
+            <div className="banner w-11/12 mx-auto p-8 bg-blue-100 mt-3 rounded-lg">
+                <Swiper {...sliderSettings}>
+                    <SwiperSlide>
+                        <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+                            <div>
+                                <img className='rounded-lg' src="https://i.ibb.co/0pWRTWMd/best-1.jpg" alt="" />
+                            </div>
+                            <div className='py-28'>
+                                <h1 className='text-3xl font-bold mb-5'>Best Dinner Recipes of All Time</h1>
+                                <p>If you're looking for tried and true, beloved dinner recipes, you've come to the right place. Pulled from Simply Recipes' list of the most popular recipes of all time, these are dinners our readers have come back to again and again. Once you try them, I'm sure you will, too.</p>
+                            </div>
+                        </div>
+                    </SwiperSlide>
+
+                    <SwiperSlide>
+                        <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+                            <div>
+                                <img className='rounded-lg' src="https://i.ibb.co/FLVKn0CT/best-2.jpg" alt="" />
+                            </div>
+                            <div className='py-28'>
+                                <h1 className='text-3xl font-bold mb-5'>Best-Ever Potato Latkes</h1>
+                                <p>Niki Russ Federman of New York City deli Russ & Daughters makes her crisp, delicious latke recipe with both shredded onion and finely chopped scallions. The resulting potato latkes deliver a satisfying crunch and are a terrific vehicle for any number of accompaniments. We recommend the classic applesauce and sour cream, along with smoked salmon and salmon roe — or whatever creative latke toppings you desire.</p>
+                            </div>
+                        </div>
+                    </SwiperSlide>
+
+                    <SwiperSlide>
+                        <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+                            <div>
+                                <img className='rounded-lg' src="https://i.ibb.co/bjRGT4fS/best-3.jpg" alt="" />
+                            </div>
+                            <div className='py-28'>
+                                <h1 className='text-3xl font-bold mb-5'>Ground Beef Recipes That Make Dinner A Snap</h1>
+                                <p>Ground beef recipes are a weeknight favorite for so many reasons. To start, ground beef is inexpensive, cooks up fast, and can be used in endless delicious ways. This versatile protein is a staple in our meal rotation, but it can be all too easy to fall into a weeknight dinner rut, especially when all the kids want is mac and cheese. If your creativity extends little past Bolognese sauce and tacos, we've got you covered with creative hamburger meat recipes that the whole family will love.</p>
+                            </div>
+                        </div>
+                    </SwiperSlide>
+                </Swiper>
             </div>
-          </SwiperSlide>
 
-          <SwiperSlide>
-            <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-              <div>
-                <img className='rounded-lg' src="https://i.ibb.co/FLVKn0CT/best-2.jpg" alt="" />
-              </div>
-              <div className='py-28'>
-                <h1 className='text-3xl font-bold mb-5'>Best-Ever Potato Latkes</h1>
-                <p>Niki Russ Federman of New York City deli Russ & Daughters makes her crisp, delicious latke recipe with both shredded onion and finely chopped scallions. The resulting potato latkes deliver a satisfying crunch and are a terrific vehicle for any number of accompaniments. We recommend the classic applesauce and sour cream, along with smoked salmon and salmon roe — or whatever creative latke toppings you desire.</p>
-              </div>
+
+            <div className="top-recipes mt-8 mb-6 w-11/12 mx-auto">
+                <h2 className='text-3xl text-center font-bold mb-6'>Top Recipes</h2>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {filteredRecipes.map(recipe => (
+                        <RecipeCard key={recipe._id} recipe={recipe} />
+                    ))}
+                </div>
+                <div className='text-center mt-6'>
+                    <Link to="/all-recipes" className="btn w-full bg-blue-500 text-white">See All Recipes</Link>
+                </div>
             </div>
-          </SwiperSlide>
 
-          <SwiperSlide>
-            <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-              <div>
-                <img className='rounded-lg' src="https://i.ibb.co/bjRGT4fS/best-3.jpg" alt="" />
-              </div>
-              <div className='py-28'>
-                <h1 className='text-3xl font-bold mb-5'>Ground Beef Recipes That Make Dinner A Snap</h1>
-                <p>Ground beef recipes are a weeknight favorite for so many reasons. To start, ground beef is inexpensive, cooks up fast, and can be used in endless delicious ways. This versatile protein is a staple in our meal rotation, but it can be all too easy to fall into a weeknight dinner rut, especially when all the kids want is mac and cheese. If your creativity extends little past Bolognese sauce and tacos, we've got you covered with creative hamburger meat recipes that the whole family will love.</p>
-              </div>
+            <div className="container w-11/12 mx-auto">
+                <h1 className="text-3xl font-bold mb-6 text-center">Must Read Articles About Vegetarian Recipes</h1>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    {articles.map((article, index) => (
+                        <div key={index} className="max-w-sm rounded-lg overflow-hidden shadow-lg bg-white">
+                            <img className="w-full h-48 object-cover" src={article.image} alt={article.title} />
+                            <div className="p-6">
+                                <h2 className="text-2xl font-semibold text-gray-800 mb-4">{article.title}</h2>
+                                <p className="text-gray-600 text-base">
+                                    {expanded[index] ? article.description : article.description.substring(0, 150) + '...'}
+                                </p>
+                                <button
+                                    onClick={() => handleReadMore(index)}
+                                    className="mt-4 text-blue-500 hover:text-blue-700 focus:outline-none"
+                                >
+                                    {expanded[index] ? 'Show Less' : 'Read More'}
+                                </button>
+                            </div>
+                        </div>
+                    ))}
+                </div>
             </div>
-          </SwiperSlide>
-        </Swiper>
-      </div>
 
-      
-      <div className="top-recipes mt-8 mb-6 w-11/12 mx-auto">
-        <h2 className='text-3xl text-center font-bold mb-6'>Top Recipes</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {filteredRecipes.map(recipe => (
-            <RecipeCard key={recipe._id} recipe={recipe} />
-          ))}
         </div>
-        <div className='text-center mt-6'>
-            <Link to="/all-recipes" className="btn w-full bg-blue-500 text-white">See All Recipes</Link>
-        </div>
-      </div>
-    </div>
-  );
+
+    );
 };
 
 export default Home;

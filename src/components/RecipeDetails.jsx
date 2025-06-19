@@ -1,27 +1,34 @@
 
-
 import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { useUser } from '../UserContext';
-import { AiOutlineLike } from "react-icons/ai";
+import { AiOutlineLike, AiOutlineEdit, AiOutlineDelete } from "react-icons/ai";
+import Swal from 'sweetalert2';
+
 const RecipeDetails = () => {
     const { id } = useParams();
+    const navigate = useNavigate();
     const { user } = useUser();
     const [recipe, setRecipe] = useState(null);
+    const [isOwner, setIsOwner] = useState(false);
 
     useEffect(() => {
+        fetchRecipe();
+    }, [id, user]);
 
+    const fetchRecipe = () => {
         fetch(`http://localhost:3000/recipes/${id}`)
             .then((res) => res.json())
-            .then((data) => setRecipe(data));
-    }, [id]);
-
+            .then((data) => {
+                setRecipe(data);
+                setIsOwner(user && user.uid === data.userId);
+            });
+    };
 
     const handleLike = () => {
-        if (user && recipe.userId !== user.userId) {
+        if (user && recipe.userId !== user.uid) {
             const updatedRecipe = { ...recipe, likeCount: recipe.likeCount + 1 };
             setRecipe(updatedRecipe);
-
 
             const likeButton = document.getElementById('like-button');
             likeButton.disabled = true;
@@ -38,7 +45,6 @@ const RecipeDetails = () => {
                     return res.json();
                 })
                 .then(() => {
-
                     likeButton.disabled = false;
                 })
                 .catch((err) => {
@@ -52,8 +58,54 @@ const RecipeDetails = () => {
         }
     };
 
+    const handleDelete = () => {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "You won't be able to revert this!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                fetch(`http://localhost:3000/recipes/${id}`, {
+                    method: 'DELETE',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ userId: user.uid })
+                })
+                .then(res => {
+                    if (!res.ok) {
+                        throw new Error('Failed to delete recipe');
+                    }
+                    return res.json();
+                })
+                .then(() => {
+                    Swal.fire(
+                        'Deleted!',
+                        'Your recipe has been deleted.',
+                        'success'
+                    );
+                    navigate('/my-recipes');
+                })
+                .catch(err => {
+                    Swal.fire({
+                        title: 'Error!',
+                        text: err.message || 'Something went wrong.',
+                        icon: 'error',
+                    });
+                });
+            }
+        });
+    };
+
+    const handleEdit = () => {
+        navigate(`/edit-recipe/${id}`);
+    };
+
     return (
-        
         <div className="max-w-6xl w-11/12 mx-auto p-6">
             {recipe && (
                 <div className="bg-white shadow-lg rounded-lg overflow-hidden">
@@ -73,8 +125,29 @@ const RecipeDetails = () => {
                                 />
                             </div>
 
-                            <div className=" md:pl-8 p-6">
-                                <h1 className="text-3xl font-bold text-blue-600 mb-3">{recipe.title}</h1>
+                            <div className="md:pl-8 p-6">
+                                <div className="flex justify-between items-start mb-3">
+                                    <h1 className="text-3xl font-bold text-blue-600">{recipe.title}</h1>
+                                    {isOwner && (
+                                        <div className="flex space-x-2">
+                                            <button
+                                                onClick={handleEdit}
+                                                className="bg-yellow-500 text-white p-2 rounded-full hover:bg-yellow-600 transition"
+                                                title="Edit Recipe"
+                                            >
+                                                <AiOutlineEdit size={20} />
+                                            </button>
+                                            <button
+                                                onClick={handleDelete}
+                                                className="bg-red-500 text-white p-2 rounded-full hover:bg-red-600 transition"
+                                                title="Delete Recipe"
+                                            >
+                                                <AiOutlineDelete size={20} />
+                                            </button>
+                                        </div>
+                                    )}
+                                </div>
+                                
                                 <p className="text-lg text-gray-700 mb-4">{recipe.cuisineType}</p>
                                 <p className="text-sm text-gray-500 mb-4">
                                     Preparation Time: {recipe.preparationTime} minutes
@@ -82,6 +155,9 @@ const RecipeDetails = () => {
                                 <p className="text-lg text-gray-800 mb-6"><span className='font-bold'>Ingredients: </span><br /> {recipe.ingredients}</p>
                                 <p className="text-lg text-gray-800 mb-6"><span className='font-bold'>Instructions:</span> <br /> {recipe.instructions}</p>
                                 <p className="text-lg text-gray-800 mb-6"><span className='font-bold'>Recipe Owner:</span> <br /> {recipe.userName}</p>
+                                <p className="flex gap-3.5 text-lg text-gray-800 mb-6"><span className='font-bold'>Recipe Category:</span> <br /> {recipe.categories.map((category, index) => (
+                                    <div key={index} className='border-2 rounded-2xl px-3 py-1.5'>{category}</div>
+                                ))}</p>
 
                                 <div className="flex items-center mb-4 justify-between">
                                     <button
@@ -102,14 +178,12 @@ const RecipeDetails = () => {
                                         <AiOutlineLike />
                                     </button>
                                 </div>
-
                             </div>
                         </div>
                     </div>
                 </div>
             )}
         </div>
-
     );
 };
 

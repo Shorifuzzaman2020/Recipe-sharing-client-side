@@ -9,10 +9,10 @@ const MyRecipes = () => {
 
   useEffect(() => {
     if (user) {
-      fetch(`http://localhost:3000/recipes`)
+      fetch(`http://localhost:3000/recipes/all`)
         .then((res) => res.json())
         .then((data) => {
-          const userRecipes = data.filter((recipe) => recipe.userId === user.userId);
+          const userRecipes = data.filter((recipe) => recipe.userId === user.uid);
           setMyRecipes(userRecipes);
         });
     }

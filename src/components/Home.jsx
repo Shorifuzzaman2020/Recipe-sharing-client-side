@@ -13,11 +13,8 @@ import { Fade } from 'react-awesome-reveal';
 
 const Home = () => {
     const topRecipes = useLoaderData();
-    const filteredRecipes = topRecipes
-        .filter(recipe => recipe.likeCount > 10)
-        .sort((a, b) => b.likeCount - a.likeCount)
-        .slice(0, 6);
-
+    const filteredRecipes = topRecipes;
+        
     const sliderSettings = {
         spaceBetween: 50,
         slidesPerView: 1,

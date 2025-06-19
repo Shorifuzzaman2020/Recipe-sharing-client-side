@@ -3,19 +3,19 @@
 import React, { useState } from "react";
 import Swal from "sweetalert2";
 import { useNavigate } from "react-router-dom";
-import { useUser } from "../UserContext"; 
+import { useUser } from "../UserContext";
 
 const AddRecipe = () => {
-  const { user } = useUser(); 
-  const navigate = useNavigate(); 
+  const { user } = useUser();
+  const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
 
-  
   if (!user) {
     navigate("/login");
-    return null; 
+    return null;
   }
 
-  const handleAddRecipe = (e) => {
+  const handleAddRecipe = async (e) => {
     e.preventDefault();
     const form = e.target;
     const formData = new FormData(form);
@@ -27,53 +27,55 @@ const AddRecipe = () => {
       instructions: formData.get('instructions'),
       cuisineType: formData.get('cuisineType'),
       preparationTime: parseInt(formData.get('preparationTime')),
-      likeCount: 0, 
+      likeCount: 0,
       categories: formData.getAll('categories'),
-      userId: user?.userId, 
-      userName: user?.userName, 
+      userId: user.uid, // Changed to uid to match backend
+      userName: user.displayName,
       createdAt: new Date().toISOString(),
     };
 
-    console.log("Submitting new recipe:", newRecipe);
+    setLoading(true);
 
-    // Send the recipe to the backend
-    fetch("http://localhost:3000/recipes", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(newRecipe),
-    })
-      .then((res) => {
-        if (!res.ok) {
-          throw new Error("Network response was not ok");
-        }
-        return res.json();
-      })
-      .then((data) => {
-        if (data.insertedId) {
-          Swal.fire({
-            title: "Recipe added successfully!",
-            icon: "success",
-            confirmButtonColor: "#22c55e",
-          });
-          form.reset();
-          navigate("/my-recipes");
-        }
-      })
-      .catch((err) => {
-        Swal.fire({
-          title: "Error!",
-          text: err.message || "Something went wrong.",
-          icon: "error",
-        });
-        console.error("Fetch error:", err);
+    try {
+      const response = await fetch("http://localhost:3000/recipes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(newRecipe),
       });
+
+      if (!response.ok) {
+        throw new Error("Network response was not ok");
+      }
+
+      const data = await response.json();
+      if (data.insertedId) {
+        Swal.fire({
+          title: "Recipe added successfully!",
+          icon: "success",
+          confirmButtonColor: "#22c55e",
+        });
+        form.reset();
+        navigate("/my-recipes");
+      } else {
+        throw new Error("Recipe insertion failed");
+      }
+    } catch (err) {
+      Swal.fire({
+        title: "Error!",
+        text: err.message || "Something went wrong.",
+        icon: "error",
+      });
+      console.error("Fetch error:", err);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
       <h2 className="text-3xl font-bold text-center mb-6">Add a New Recipe</h2>
       <form onSubmit={handleAddRecipe} className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Form Fields */}
+        {/* Form fields remain unchanged */}
         <div>
           <label className="block mb-1 font-medium">Image URL</label>
           <input
@@ -161,8 +163,9 @@ const AddRecipe = () => {
           <button
             type="submit"
             className="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700 transition"
+            disabled={loading}
           >
-            Add Recipe
+            {loading ? 'Adding...' : 'Add Recipe'}
           </button>
         </div>
       </form>

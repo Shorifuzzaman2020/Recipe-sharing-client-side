@@ -81,6 +81,7 @@ const RecipeDetails = () => {
                                 </p>
                                 <p className="text-lg text-gray-800 mb-6"><span className='font-bold'>Ingredients: </span><br /> {recipe.ingredients}</p>
                                 <p className="text-lg text-gray-800 mb-6"><span className='font-bold'>Instructions:</span> <br /> {recipe.instructions}</p>
+                                <p className="text-lg text-gray-800 mb-6"><span className='font-bold'>Recipe Owner:</span> <br /> {recipe.userName}</p>
 
                                 <div className="flex items-center mb-4 justify-between">
                                     <button

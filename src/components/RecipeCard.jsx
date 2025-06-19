@@ -27,6 +27,7 @@ const RecipeCard = ({ recipe }) => {
                 <h2 className="card-title">{recipe.title}</h2>
                 <p>{recipe.cuisineType}</p>
                 <p>Preparation Time: {recipe.preparationTime} Minutes</p>
+                <p>Total Like: {recipe.likeCount}</p>
                 <div className="card-actions justify-end">
                     <button
                         className="btn btn-primary"

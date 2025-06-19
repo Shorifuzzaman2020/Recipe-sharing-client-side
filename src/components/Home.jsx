@@ -8,6 +8,7 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 import Typewriter from 'typewriter-effect';
+import { Fade } from 'react-awesome-reveal';
 
 
 const Home = () => {
@@ -86,8 +87,15 @@ const Home = () => {
                                 <img className='rounded-lg' src="https://i.ibb.co/0pWRTWMd/best-1.jpg" alt="" />
                             </div>
                             <div className='py-28'>
-                                <h1 className='text-3xl font-bold mb-5'>Best Dinner Recipes of All Time</h1>
-                                <p>If you're looking for tried and true, beloved dinner recipes, you've come to the right place. Pulled from Simply Recipes' list of the most popular recipes of all time, these are dinners our readers have come back to again and again. Once you try them, I'm sure you will, too.</p>
+                                <Fade>
+                                    <h1 className='text-3xl font-bold mb-5'>Best Dinner Recipes of All Time</h1>
+                                </Fade>
+                                <Fade cascade>
+                                    <span>If you're looking for tried and true,</span> <span> beloved dinner recipes, </span><span>you've come to the right place.</span>
+                                    <span> Pulled from Simply Recipes'</span><span> list of the most popular recipes </span><span>of all time, these are dinners</span>
+                                    <span> our readers have come back to again</span><span> and again. Once you try </span><span>them, I'm sure you will, too.</span>
+                                </Fade>
+                                
                             </div>
                         </div>
                     </SwiperSlide>
@@ -161,8 +169,19 @@ const Home = () => {
                     ))}
                 </div>
             </div>
-            <div>
-                <h1> Please Register and post your own recipes here!</h1>
+            <div className='mb-6 mt-8'>
+                 <h1 className='text-3xl font-bold text-center'>Own Recipe adding process</h1>
+                <div className='container w-11/12 mx-auto bg-blue-100 p-4 rounded-lg mt-4'>
+                    <Fade>
+                        <h1 className='text-xl font-bold text-center mb-4'> Please Register and post your own recipes here!</h1>
+                    </Fade>
+                    <Fade cascade>
+                        <p className='text-xl mb-2'>Step-1: Register to the side with your name, email, and password then log in to the site or Log in with google account.</p>
+                        <p className='text-xl mb-2'>Step-2: Add your own recipe by providing form fill up using add recipe menu</p>
+                        <p className='text-xl mb-2'>Step-3: Now, You can check your own recipes by clicking My Recipes menu. You like to the others recipes but not your own recipes.</p>
+                        <p className='text-xl mb-2'>Step-5: You can see Recipe Details by clicking on See Details button.</p>
+                    </Fade>
+                </div>
             </div>
 
         </div>

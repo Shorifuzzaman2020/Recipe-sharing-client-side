@@ -106,9 +106,9 @@ const RecipeDetails = () => {
     };
 
     return (
-        <div className="max-w-6xl w-11/12 mx-auto p-6">
+        <div className=" w-11/12 lg:w-full mx-auto py-4 lg:p-6">
             {recipe && (
-                <div className="bg-white shadow-lg rounded-lg overflow-hidden">
+                <div className="bg-white shadow-lg rounded-lg ">
                     <div className="text-center mb-6">
                         <p className="text-lg border-2 rounded-2xl bg-blue-50 text-gray-600">
                             {recipe.likeCount} people interested in this recipe

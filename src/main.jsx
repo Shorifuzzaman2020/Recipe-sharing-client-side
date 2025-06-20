@@ -63,12 +63,15 @@ const router = createBrowserRouter([
         path: 'edit-recipe/:id',
         element: <EditRecipe />
       },
-      {
-        path: '*',
-        element: <ErrorPage />
-      },
+      
     ],
+    
   },
+  {
+        path: '/*',
+        element: <ErrorPage />
+  },
+  
 ]);
 
 

@@ -1,56 +1,34 @@
 
-
-import React, { useEffect, useState } from 'react';
-import { Outlet, useLocation } from 'react-router-dom';  
+import { useEffect } from 'react';
+import { Outlet, useMatches } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import { useUser } from '../UserContext'; 
+import { useUser } from '../UserContext';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from '../firebase.init';
 
 const MainLayout = () => {
   const { setUser } = useUser();
-  const [error, setError] = useState(false);  
-  const location = useLocation();  
+  
+  const matches = useMatches();
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
-      if (user) {
-        setUser(user);
-      } else {
-        setUser(null);
-      }
+      setUser(user ? user : null);
     });
-
     return () => unsubscribe();
   }, [setUser]);
 
-  
-  useEffect(() => {
-    setError(false);  
-  }, [location]);
-
-  
-  const handleError = (e) => {
-    console.error(e);
-    setError(true); 
-  };
-
-  
-  useEffect(() => {
-    try {
-      
-      throw new Error("Simulated error occurred");
-    } catch (e) {
-      handleError(e);
-    }
-  }, []);
+ 
+  const isErrorPage = matches.some(
+    (match) => match.route?.path === '*' 
+  );
 
   return (
     <div>
-      {!error && <Navbar />}  
-      <Outlet />  
-      {!error && <Footer />}  
+      {!isErrorPage && <Navbar />}
+      <Outlet />
+      {!isErrorPage && <Footer />}
     </div>
   );
 };

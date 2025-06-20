@@ -26,7 +26,8 @@ const AllRecipes = () => {
   }, [cuisineType, recipes]);
 
   return (
-    <div className='w-11/12 mx-auto'>
+    <div className='w-11/12 mx-auto mb-3'>
+        <h1 className='text-3xl font-bold text-center my-4'>All Recipes are here!</h1>
       <select onChange={(e) => setCuisineType(e.target.value)}>
         <option value="">All</option>
         <option value="Italian">Italian</option>

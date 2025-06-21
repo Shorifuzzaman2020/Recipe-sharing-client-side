@@ -9,12 +9,11 @@ const UserContext = createContext();
 export const UserProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  
+  
   const [isLoggedIn, setIsLoggedIn] = useState(() => {
-    setLoading(true);
-    const stored = localStorage.getItem('isLoggedIn');
-    
-    return stored === 'true'; 
-
+    const storedIsLoggedIn = localStorage.getItem('isLoggedIn');
+    return storedIsLoggedIn === 'true'; // Return true if 'isLoggedIn' is true in localStorage
   });
 
   useEffect(() => {
@@ -23,17 +22,20 @@ export const UserProvider = ({ children }) => {
   }, [isLoggedIn]);
 
   useEffect(() => {
+   
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      
       if (currentUser && isLoggedIn) {
         setUser(currentUser);
       } else {
+        
         setUser(null);
       }
-      setLoading(false);
+      setLoading(false); 
     });
 
-    return () => unsubscribe();
-  }, [isLoggedIn]);
+    return () => unsubscribe(); 
+  }, [isLoggedIn]); 
 
   return (
     <UserContext.Provider value={{ user, setUser, loading, isLoggedIn, setIsLoggedIn }}>
@@ -43,5 +45,3 @@ export const UserProvider = ({ children }) => {
 };
 
 export const useUser = () => useContext(UserContext);
-
-

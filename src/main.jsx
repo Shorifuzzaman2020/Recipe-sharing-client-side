@@ -19,6 +19,8 @@ import { UserProvider } from './UserContext.jsx';
 import AllRecipes from './components/AllRecipes.jsx';
 import ErrorPage from './components/ErrorPage.jsx';
 import EditRecipe from './components/EditRecipe.jsx';
+import MyRecipesCard from './components/MyRecipesCard.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
 
 
 const router = createBrowserRouter([
@@ -33,15 +35,23 @@ const router = createBrowserRouter([
       },
       {
         path: 'addRecipe',
-        element: <AddRecipe />,  
+        element: (
+          <ProtectedRoute>
+            <AddRecipe />
+          </ProtectedRoute>
+        ),
       },
       {
         path: '/recipe-details/:id',
-        element: <RecipeDetails />,  
+        element: (
+          <ProtectedRoute>
+            <RecipeDetails />
+          </ProtectedRoute>
+        ),
       },
       {
         path: 'recipeCard',
-        element: <RecipeCard />,  
+        element: <RecipeCard />  
       },
       {
         path: 'login',
@@ -53,7 +63,11 @@ const router = createBrowserRouter([
       },
       {
         path: 'my-recipes',
-        element: <MyRecipes />
+        element: (
+          <ProtectedRoute>
+            <MyRecipes />
+          </ProtectedRoute>
+        ),
       },
       {
         path: 'all-recipes',
@@ -61,7 +75,11 @@ const router = createBrowserRouter([
       },
       {
         path: 'edit-recipe/:id',
-        element: <EditRecipe />
+        element: (
+          <ProtectedRoute>
+            <EditRecipe />
+          </ProtectedRoute>
+        ),
       },
       
     ],

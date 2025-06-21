@@ -35,7 +35,7 @@ const AllRecipes = () => {
         <option value="Indian">Indian</option>
         <option value="Chinese">Chinese</option>
       </select>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {filteredRecipes.map((recipe) => (
           <RecipeCard key={recipe._id} recipe={recipe} />
         ))}

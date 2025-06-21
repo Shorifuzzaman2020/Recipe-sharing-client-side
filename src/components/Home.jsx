@@ -111,12 +111,10 @@ const Home = () => {
                                 <Fade>
                                     <h1 className='text-3xl font-bold mb-5 text-black'>Best Dinner Recipes of All Time</h1>
                                 </Fade>
-                                <Fade cascade>
-                                    <p className='text-black'>
-                                        <span>If you're looking for tried and true,</span> <span> beloved dinner recipes, </span><span>you've come to the right place.</span>
-                                        <span> Pulled from Simply Recipes'</span><span> list of the most popular recipes </span><span>of all time, these are dinners</span>
-                                        <span> our readers have come back to again</span><span> and again. Once you try </span><span>them, I'm sure you will, too.</span>
-                                    </p>
+                                <Fade cascade className='text-black'>
+                                    
+                                        <span>If you're looking for tried and true, beloved dinner recipes, </span><span>you've come to the right place. Pulled from Simply Recipes'</span><span> list of the most popular recipes of all time, these are dinners</span><span> our readers have come back to again and again. Once you try </span><span>them, I'm sure you will, too.</span>
+                                    
                                 </Fade>
                             </div>
                         </div>

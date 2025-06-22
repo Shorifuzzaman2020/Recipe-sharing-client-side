@@ -9,7 +9,7 @@ const MyRecipes = () => {
 
   useEffect(() => {
     if (user && isLoggedIn) {
-      fetch(`http://localhost:3000/recipes/all`)
+      fetch(`https://recipe-book-server-site.vercel.app/recipes/all`)
         .then((res) => res.json())
         .then((data) => {
           const userRecipes = data.filter((recipe) => recipe.userId === user.uid);

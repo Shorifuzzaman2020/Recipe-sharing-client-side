@@ -17,7 +17,7 @@ const RecipeDetails = () => {
     }, [id, user]);
 
     const fetchRecipe = () => {
-        fetch(`http://localhost:3000/recipes/${id}`)
+        fetch(`https://recipe-book-server-site.vercel.app/recipes/${id}`)
             .then((res) => res.json())
             .then((data) => {
                 setRecipe(data);
@@ -33,7 +33,7 @@ const RecipeDetails = () => {
             const likeButton = document.getElementById('like-button');
             likeButton.disabled = true;
 
-            fetch(`http://localhost:3000/recipes/${id}`, {
+            fetch(`https://recipe-book-server-site.vercel.app/recipes/${id}`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ likeCount: updatedRecipe.likeCount }),
@@ -69,7 +69,7 @@ const RecipeDetails = () => {
             confirmButtonText: 'Yes, delete it!'
         }).then((result) => {
             if (result.isConfirmed) {
-                fetch(`http://localhost:3000/recipes/${id}`, {
+                fetch(`https://recipe-book-server-site.vercel.app/recipes/${id}`, {
                     method: 'DELETE',
                     headers: { 
                         'Content-Type': 'application/json',

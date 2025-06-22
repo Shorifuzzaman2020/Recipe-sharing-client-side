@@ -9,7 +9,7 @@ const AllRecipes = () => {
   const [cuisineType, setCuisineType] = useState('');
 
   useEffect(() => {
-    fetch(`http://localhost:3000/recipes/all`)
+    fetch(`https://recipe-book-server-site.vercel.app/recipes/all`)
       .then((res) => res.json())
       .then((data) => {
         setRecipes(data);

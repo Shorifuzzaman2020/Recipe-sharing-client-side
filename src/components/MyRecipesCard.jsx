@@ -13,7 +13,7 @@ const MyRecipesCard = ({ recipe, onDelete }) => {
         if (user && recipe.userId !== user.uid) {
             const updatedRecipe = { ...recipe, likeCount: recipe.likeCount + 1 };
 
-            fetch(`http://localhost:3000/recipes/${recipe._id}`, {
+            fetch(`https://recipe-book-server-site.vercel.app/recipes/${recipe._id}`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ likeCount: updatedRecipe.likeCount }),
@@ -45,7 +45,7 @@ const MyRecipesCard = ({ recipe, onDelete }) => {
             confirmButtonText: 'Yes, delete it!',
         }).then((result) => {
             if (result.isConfirmed) {
-                fetch(`http://localhost:3000/recipes/${recipe._id}`, {
+                fetch(`https://recipe-book-server-site.vercel.app/recipes/${recipe._id}`, {
                     method: 'DELETE',
                     headers: {
                         'Content-Type': 'application/json',

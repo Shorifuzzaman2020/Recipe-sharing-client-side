@@ -37,7 +37,7 @@ const AddRecipe = () => {
     setLoading(true);
 
     try {
-      const response = await fetch("http://localhost:3000/recipes", {
+      const response = await fetch("https://recipe-book-server-site.vercel.app/recipes", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(newRecipe),

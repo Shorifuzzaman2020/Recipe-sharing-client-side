@@ -7,12 +7,12 @@ import { getStorage } from 'firebase/storage';
 
 // Your Firebase config
 const firebaseConfig = {
-  apiKey: "AIzaSyAk5pP--zVp2WqzuU6nlzSS8GrKT3hxRfk",
-  authDomain: "event-discovery-project.firebaseapp.com",
-  projectId: "event-discovery-project",
-  storageBucket: "event-discovery-project.firebasestorage.app",
-  messagingSenderId: "931228422736",
-  appId: "1:931228422736:web:82f613e41b9485bd657755",
+  apiKey: "AIzaSyCVAQ9vYItTM6rpLluRk99SMJObL1NI9ng",
+  authDomain: "event-discovery-7571a.firebaseapp.com",
+  projectId: "event-discovery-7571a",
+  storageBucket: "event-discovery-7571a.firebasestorage.app",
+  messagingSenderId: "371076759893",
+  appId: "1:371076759893:web:2c740904521c2da8cfefdc"
 };
 
 // Initialize Firebase

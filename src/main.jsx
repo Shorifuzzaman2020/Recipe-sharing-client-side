@@ -30,7 +30,7 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
-        loader: () => fetch('http://localhost:3000/recipes').then(res => res.json()), 
+        loader: () => fetch('https://recipe-book-server-site.vercel.app/recipes').then(res => res.json()), 
         element: <Home />,  
       },
       {

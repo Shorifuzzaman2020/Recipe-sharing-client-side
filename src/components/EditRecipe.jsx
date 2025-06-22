@@ -11,7 +11,7 @@ const EditRecipe = () => {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        fetch(`http://localhost:3000/recipes/${id}`)
+        fetch(`https://recipe-book-server-site.vercel.app/recipes/${id}`)
             .then(res => res.json())
             .then(data => {
                 if (data.userId !== user?.uid) {
@@ -42,7 +42,7 @@ const EditRecipe = () => {
         setLoading(true);
 
         try {
-            const response = await fetch(`http://localhost:3000/recipes/update/${id}`, {
+            const response = await fetch(`https://recipe-book-server-site.vercel.app/recipes/update/${id}`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(updatedRecipe),
